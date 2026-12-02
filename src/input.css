@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --font-josefin: "Josefin Sans", sans-serif;
+  --color-todo-blue: hsl(220 98% 61%);
+}
+
+/* CSS Variables */
+:root {
+  font-family: var(--font-josefin);
+  color-scheme: dark;
+
+  --page: hsl(235, 21%, 11%);
+  --panel: hsl(235, 24%, 19%);
+  --text: hsl(234, 39%, 85%);
+  --muted: hsl(234, 11%, 52%);
+  --line: hsl(237, 14%, 26%);
+  --hover: hsl(236, 33%, 92%);
+  --accent: hsl(220, 98%, 61%);
+
+  --check: linear-gradient(135deg, hsl(192, 100%, 67%), hsl(280, 87%, 65%));
+
+  --shadow: 0 25px 45px rgba(0, 0, 0, 0.18);
+}
+
+/* Body */
+body {
+  background-color: var(--page);
+  background-image: url("/images/bg-desktop-dark.jpg");
+  background-repeat: no-repeat;
+  background-size: 100% 300px;
+
+  color: var(--text);
+
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+/* Light Theme */
+body.light {
+  color-scheme: light;
+
+  --page: hsl(0, 0%, 98%);
+  --panel: #fff;
+  --text: hsl(235, 19%, 35%);
+  --muted: hsl(236, 9%, 61%);
+  --line: hsl(233, 11%, 84%);
+  --hover: hsl(235, 19%, 35%);
+
+  --shadow: 0 25px 45px rgba(40, 45, 90, 0.1);
+
+  background-image: url("/images/bg-desktop-light.jpg");
+}
+
+/* Panels */
+.todo-panel,
+.panel {
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+/* Input */
+.new-todo input {
+  color: var(--text);
+}
+
+.new-todo input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* Todo Items */
+.todo-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.todo-item.dragging {
+  opacity: 0.45;
+}
+
+.todo-item.drag-over {
+  border-top: 2px solid var(--accent);
+}
+
+/* Checkbox */
+.todo-item .check-button {
+  border: 1px solid var(--line);
+}
+
+.todo-item .check-button:hover {
+  border-color: hsl(192 100% 67%);
+}
+
+.todo-item.completed .check-button {
+  background: var(--check);
+  border: 0;
+}
+
+.todo-item .check-button img {
+  display: none;
+}
+
+.todo-item.completed .check-button img {
+  display: block;
+}
+
+/* Completed Text */
+.todo-item.completed .todo-text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* Delete Button */
+.delete-button {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.todo-item:hover .delete-button,
+.delete-button:focus-visible {
+  opacity: 1;
+}
+
+/* Filters */
+.filter {
+  color: var(--muted);
+}
+
+.filter:hover,
+.clear-completed:hover {
+  color: var(--hover);
+}
+
+.filter.active {
+  color: var(--accent);
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  body {
+    background-image: url("/images/bg-mobile-dark.jpg");
+    background-size: 100% 200px;
+  }
+
+  body.light {
+    background-image: url("/images/bg-mobile-light.jpg");
+  }
+
+  .delete-button {
+    opacity: 1;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
